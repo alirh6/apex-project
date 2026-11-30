@@ -1,0 +1,17 @@
+# Installed dependencies
+node_modules/
+
+# Generated production build
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
