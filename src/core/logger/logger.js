@@ -19,11 +19,12 @@ export function createLogger({
   if (!Object.hasOwn(LEVEL_PRIORITY, minLevel)) {
     throw new Error(`Unknown minimum log level: ${minLevel}`);
   }
+  
 
   function write(level, message, context) {
     if (LEVEL_PRIORITY[level] < LEVEL_PRIORITY[minLevel]) {
       return;
-    }
+    } 
 
     const timestamp = new Date().toISOString();
 
@@ -34,11 +35,13 @@ export function createLogger({
     ].join(' | ');
 
     const method = console[level] ?? console.log;
+    
 
     if (context === undefined) {
       method(`${prefix} | ${message}`);
       return;
     }
+
 
     method(`${prefix} | ${message}`, context);
   }

@@ -1,6 +1,8 @@
 import { AppError } from '../core/errors/app-error.js';
 import { createErrorHandler } from '../core/errors/error-handler.js';
 import { createLogger } from '../core/logger/logger.js';
+import { selectTheme } from '../core/state/selector.js';
+import { appStore } from '../core/state/app-state.js'
 
 const ROOT_ID = 'app';
 
@@ -19,4 +21,9 @@ export async function bootstrap() {
       recoverable: false,
     })
   }
+
+  // initializeAppState();
+
+  // applyTheme(selectTheme(appStore.getState()))
+
 }
